@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ mentor.user.name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <a href="{{ url_for('mentors.index') }}" class="btn-secondary">← Back to Mentors</a>
+</div>
+
+<div class="profile-wrap">
+  <div class="profile-card">
+    <div class="profile-avatar">{{ mentor.user.name[0] }}</div>
+    <h2>{{ mentor.user.name }}</h2>
+    <span class="expertise-tag large">{{ mentor.expertise }}</span>
+    <p class="profile-bio">{{ mentor.bio or 'No bio provided.' }}</p>
+
+    <div class="profile-actions">
+      <a href="{{ url_for('messages.conversation', user_id=mentor.user.id) }}" class="btn-secondary">
+        💬 Send Message
+      </a>
+    </div>
+  </div>
+
+  <div class="booking-card">
+    <h3>Book a Session</h3>
+    <p class="subtext">Send a session request to {{ mentor.user.name }}.</p>
+    <form method="POST" action="{{ url_for('mentors.book', mentor_id=mentor.id) }}">
+      <div class="field">
+        <label>Note (optional)</label>
+        <textarea name="note" rows="4" placeholder="What would you like to discuss?"></textarea>
+      </div>
+      <button type="submit" class="btn-primary full">Request Session</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

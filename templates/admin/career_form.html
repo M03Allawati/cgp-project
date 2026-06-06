@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if career else 'Add' }} Career{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div><h1>{{ 'Edit' if career else 'Add New' }} <span class="accent">Career</span></h1></div>
+  <a href="{{ url_for('admin.careers') }}" class="btn-secondary">← Back</a>
+</div>
+
+<div class="form-card">
+  <form method="POST" action="{{ url_for('admin.edit_career', career_id=career.id) if career else url_for('admin.add_career') }}">
+    <div class="field">
+      <label>Career Name</label>
+      <input type="text" name="name" value="{{ career.name if career else '' }}" placeholder="e.g. Machine Learning Engineer" required>
+    </div>
+    <div class="field">
+      <label>Description</label>
+      <textarea name="description" rows="4" placeholder="Describe this career path…">{{ career.description if career else '' }}</textarea>
+    </div>
+    <div class="field">
+      <label>Required Skills <small>(comma-separated)</small></label>
+      <input type="text" name="skills" value="{{ career.skills if career else '' }}" placeholder="Python, TensorFlow, Statistics">
+    </div>
+    <div class="field">
+      <label>Average Salary</label>
+      <input type="text" name="salary" value="{{ career.salary if career else '' }}" placeholder="$90,000 – $140,000">
+    </div>
+    <div class="modal-actions">
+      <a href="{{ url_for('admin.careers') }}" class="btn-secondary">Cancel</a>
+      <button type="submit" class="btn-primary">{{ 'Save Changes' if career else 'Add Career' }}</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

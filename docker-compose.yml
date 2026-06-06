@@ -1,0 +1,61 @@
+# ============================================
+# CGP Project - Docker Compose Configuration
+# ============================================
+
+services:
+  # ── Flask Application Service ──────────────────
+  cgp_app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cgp_flask_app
+    restart: unless-stopped
+    
+    # Port mapping: HOST:CONTAINER
+    # 5050 على جهازك → 5050 داخل الـ container
+    ports:
+      - "5050:5050"
+    
+    # متغيرات البيئة
+    environment:
+      - FLASK_APP=app.py
+      - FLASK_ENV=production
+      - SECRET_KEY=${SECRET_KEY}
+      - PYTHONUNBUFFERED=1
+    
+    # Volumes: مهم جداً عشان نحافظ على قاعدة البيانات
+    volumes:
+      # قاعدة البيانات SQLite تبقى محفوظة حتى لو حذفنا الـ container
+      - ./database:/app/database
+      
+      # (اختياري) لو تبي تطوير live بدون rebuild كل مرة
+      # شيل التعليق من السطور التالية لو تبي development mode:
+      # - ./app.py:/app/app.py
+      # - ./config.py:/app/config.py
+      # - ./models:/app/models
+      # - ./routes:/app/routes
+      # - ./templates:/app/templates
+      # - ./static:/app/static
+    
+    # Network للعزل عن المشاريع الثانية
+    networks:
+      - cgp_network
+    
+    # Health check
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5050/')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+# ── Networks ────────────────────────────────────
+networks:
+  cgp_network:
+    driver: bridge
+    name: cgp_network
+
+# ── Volumes (للاستخدام المستقبلي) ──────────────
+volumes:
+  cgp_data:
+    name: cgp_data

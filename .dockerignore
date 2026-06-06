@@ -1,0 +1,67 @@
+# ============================================
+# Docker Ignore File - CGP Project
+# ============================================
+# ملفات ومجلدات ما نحتاجها داخل الـ container
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+.env
+
+# IDE / Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Docker (نفسها)
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Documentation
+README.md
+*.md
+docs/
+
+# Logs
+*.log
+logs/
+
+# OS
+Thumbs.db
+.DS_Store
+__MACOSX/
+
+# Database backups (نخلي cgp.db بس)
+*.db.backup
+*.sqlite3.backup
+
+# Node (لو فيه)
+node_modules/
+npm-debug.log
+
+# Testing
+tests/
+test/

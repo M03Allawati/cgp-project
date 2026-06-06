@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Mentors{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Find a <span class="accent">Mentor</span></h1>
+    <p class="subtext">Connect with experts who can guide your journey</p>
+  </div>
+</div>
+
+{% if mentors %}
+<div class="mentors-grid">
+  {% for mentor in mentors %}
+  <div class="mentor-card">
+    <div class="mentor-avatar">{{ mentor.user.name[0] }}</div>
+    <h3>{{ mentor.user.name }}</h3>
+    <span class="expertise-tag">{{ mentor.expertise }}</span>
+    <p class="mentor-bio">{{ mentor.bio[:120] }}{% if mentor.bio|length > 120 %}…{% endif %}</p>
+    <a href="{{ url_for('mentors.profile', mentor_id=mentor.id) }}" class="btn-primary sm">View Profile</a>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+  <div class="empty-state">
+    <p>👨‍🏫 No mentors available yet.</p>
+  </div>
+{% endif %}
+{% endblock %}

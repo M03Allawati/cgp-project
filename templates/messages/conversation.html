@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Chat with {{ other.name }}{% endblock %}
+
+{% block content %}
+<div class="chat-wrap">
+  <div class="chat-header">
+    <a href="{{ url_for('messages.index') }}" class="btn-secondary sm">← Back</a>
+    <div class="chat-partner">
+      <div class="chat-avatar">{{ other.name[0] }}</div>
+      <div>
+        <p class="chat-name">{{ other.name }}</p>
+        <p class="chat-role role-{{ other.role }}">{{ other.role }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="chat-body" id="chatBody">
+    {% if msgs %}
+      {% for msg in msgs %}
+      <div class="bubble-wrap {% if msg.sender_id == current_user.id %}mine{% else %}theirs{% endif %}">
+        <div class="bubble">
+          {{ msg.content }}
+          <span class="bubble-time">{{ msg.timestamp.strftime('%H:%M') }}</span>
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p class="empty-chat">Start the conversation 👋</p>
+    {% endif %}
+  </div>
+
+  <form method="POST" action="{{ url_for('messages.conversation', user_id=other.id) }}" class="chat-form">
+    <input type="text" name="content" placeholder="Type a message…" autocomplete="off" required>
+    <button type="submit" class="btn-primary">Send</button>
+  </form>
+</div>
+
+<script>
+  // scroll to bottom of chat
+  const cb = document.getElementById('chatBody');
+  if (cb) cb.scrollTop = cb.scrollHeight;
+</script>
+{% endblock %}

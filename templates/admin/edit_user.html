@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Edit User{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div><h1>Edit <span class="accent">{{ user.name }}</span></h1></div>
+  <a href="{{ url_for('admin.index') }}" class="btn-secondary">← Back</a>
+</div>
+
+<div class="form-card">
+  <form method="POST" action="{{ url_for('admin.edit_user', user_id=user.id) }}">
+    <div class="field">
+      <label>Full Name</label>
+      <input type="text" name="name" value="{{ user.name }}" required>
+    </div>
+    <div class="field">
+      <label>Email</label>
+      <input type="email" name="email" value="{{ user.email }}" required>
+    </div>
+    <div class="field">
+      <label>Role</label>
+      <select name="role">
+        <option value="user"   {% if user.role == 'user'   %}selected{% endif %}>User</option>
+        <option value="mentor" {% if user.role == 'mentor' %}selected{% endif %}>Mentor</option>
+        <option value="admin"  {% if user.role == 'admin'  %}selected{% endif %}>Admin</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>New Password <small>(leave blank to keep current)</small></label>
+      <input type="password" name="password" placeholder="••••••••">
+    </div>
+    <div class="modal-actions">
+      <a href="{{ url_for('admin.index') }}" class="btn-secondary">Cancel</a>
+      <button type="submit" class="btn-primary">Save Changes</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

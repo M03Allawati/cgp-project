@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Manage Careers{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>💼 <span class="accent">Manage Careers</span></h1>
+    <p class="subtext">{{ careers|length }} careers in the system</p>
+  </div>
+  <div style="display:flex;gap:.75rem;">
+    <a href="{{ url_for('admin.index') }}" class="btn-secondary">← Admin</a>
+    <a href="{{ url_for('admin.add_career') }}" class="btn-primary">+ Add Career</a>
+  </div>
+</div>
+
+<div class="section-card">
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr><th>#</th><th>Name</th><th>Skills</th><th>Salary</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        {% for career in careers %}
+        <tr>
+          <td>{{ career.id }}</td>
+          <td><strong>{{ career.name }}</strong><br><small class="muted">{{ career.description[:60] }}{% if career.description|length > 60 %}…{% endif %}</small></td>
+          <td>
+            <div class="skills-wrap">
+              {% for skill in career.skills.split(',')[:3] %}
+                <span class="skill-chip">{{ skill.strip() }}</span>
+              {% endfor %}
+              {% if career.skills.split(',')|length > 3 %}
+                <span class="skill-chip">+{{ career.skills.split(',')|length - 3 }} more</span>
+              {% endif %}
+            </div>
+          </td>
+          <td><span class="salary-badge">{{ career.salary or '—' }}</span></td>
+          <td>
+            <div style="display:flex;gap:.4rem;">
+              <a href="{{ url_for('admin.edit_career', career_id=career.id) }}" class="btn-secondary sm">Edit</a>
+              <form method="POST" action="{{ url_for('admin.delete_career', career_id=career.id) }}" onsubmit="return confirm('Delete {{ career.name }}?')">
+                <button type="submit" class="btn-danger sm">Delete</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

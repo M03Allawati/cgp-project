@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Careers{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Explore <span class="accent">Careers</span></h1>
+    <p class="subtext">Discover paths that match your ambitions</p>
+  </div>
+</div>
+
+<!-- Search & Filter -->
+<form method="GET" action="{{ url_for('careers.index') }}" class="search-bar">
+  <input type="text" name="q" placeholder="Search by career name…" value="{{ query }}">
+  <input type="text" name="skill" placeholder="Filter by skill (e.g. Python)…" value="{{ skill }}">
+  <button type="submit" class="btn-primary">Search</button>
+  {% if query or skill %}
+    <a href="{{ url_for('careers.index') }}" class="btn-secondary">Clear</a>
+  {% endif %}
+</form>
+
+{% if careers %}
+<div class="careers-grid">
+  {% for career in careers %}
+  <div class="career-card">
+    <div class="career-card-top">
+      <h3>{{ career.name }}</h3>
+      <span class="salary-badge">💰 {{ career.salary or 'N/A' }}</span>
+    </div>
+    <p class="career-desc">{{ career.description }}</p>
+    <div class="skills-wrap">
+      {% for skill in career.skills.split(',') %}
+        <span class="skill-chip">{{ skill.strip() }}</span>
+      {% endfor %}
+    </div>
+    <a href="{{ url_for('goals.index') }}" class="btn-secondary sm" style="margin-top:12px; display:inline-block">
+      + Set as Goal
+    </a>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+  <div class="empty-state">
+    <p>🔍 No careers found for your search.</p>
+    <a href="{{ url_for('careers.index') }}" class="btn-secondary">Show all</a>
+  </div>
+{% endif %}
+{% endblock %}

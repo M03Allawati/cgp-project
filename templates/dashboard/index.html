@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Welcome back, <span class="accent">{{ current_user.name }}</span> 👋</h1>
+    <p class="subtext">Here's your career growth overview</p>
+  </div>
+</div>
+
+<!-- Stats Row -->
+<div class="stats-row">
+  <div class="stat-card">
+    <span class="stat-icon">🎯</span>
+    <div>
+      <p class="stat-number">{{ goals|length }}</p>
+      <p class="stat-label">Active Goals</p>
+    </div>
+  </div>
+  <div class="stat-card">
+    <span class="stat-icon">📈</span>
+    <div>
+      <p class="stat-number">{{ avg_progress }}%</p>
+      <p class="stat-label">Avg Progress</p>
+    </div>
+  </div>
+  <div class="stat-card">
+    <span class="stat-icon">✉️</span>
+    <div>
+      <p class="stat-number">{{ unread_msgs }}</p>
+      <p class="stat-label">Messages</p>
+    </div>
+  </div>
+  <div class="stat-card">
+    <span class="stat-icon">📅</span>
+    <div>
+      <p class="stat-number">{{ sessions|length }}</p>
+      <p class="stat-label">Sessions</p>
+    </div>
+  </div>
+</div>
+
+<!-- Overall Progress Bar -->
+<div class="section-card">
+  <h2>Overall Progress</h2>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar" style="width: {{ avg_progress }}%">
+      <span>{{ avg_progress }}%</span>
+    </div>
+  </div>
+</div>
+
+<!-- Goals Summary -->
+<div class="section-card">
+  <div class="section-header">
+    <h2>My Goals</h2>
+    <a href="{{ url_for('goals.index') }}" class="btn-secondary">Manage Goals →</a>
+  </div>
+  {% if goals %}
+    {% for goal in goals[:4] %}
+    <div class="goal-row">
+      <div class="goal-info">
+        <p class="goal-title">{{ goal.title }}</p>
+        <p class="goal-desc">{{ goal.description or '—' }}</p>
+      </div>
+      <div class="goal-progress">
+        <div class="mini-bar-wrap">
+          <div class="mini-bar" style="width: {{ goal.progress }}%"></div>
+        </div>
+        <span class="progress-pct">{{ goal.progress }}%</span>
+      </div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <p class="empty-msg">No goals yet. <a href="{{ url_for('goals.index') }}">Create your first goal →</a></p>
+  {% endif %}
+</div>
+
+<!-- Recent Sessions -->
+<div class="section-card">
+  <div class="section-header">
+    <h2>Recent Session Requests</h2>
+    <a href="{{ url_for('mentors.index') }}" class="btn-secondary">Browse Mentors →</a>
+  </div>
+  {% if sessions %}
+    {% for s in sessions %}
+    <div class="session-row">
+      <span class="session-mentor">{{ s.mentor.user.name }}</span>
+      <span class="badge badge-{{ s.status }}">{{ s.status }}</span>
+      <span class="session-date">{{ s.created_at.strftime('%b %d, %Y') }}</span>
+    </div>
+    {% endfor %}
+  {% else %}
+    <p class="empty-msg">No sessions yet. <a href="{{ url_for('mentors.index') }}">Book a mentor →</a></p>
+  {% endif %}
+</div>
+{% endblock %}

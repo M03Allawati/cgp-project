@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-header">
+      <h1 class="auth-logo">CGP<span>.</span></h1>
+      <p class="auth-tagline">Your career journey starts here</p>
+    </div>
+
+    <form method="POST" action="{{ url_for('auth.login') }}" class="auth-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() if csrf_token is defined else '' }}">
+
+      <div class="field">
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="••••••••" required>
+      </div>
+
+      <label class="remember-label">
+        <input type="checkbox" name="remember"> Keep me logged in
+      </label>
+
+      <button type="submit" class="btn-primary full">Sign In</button>
+    </form>
+
+    <p class="auth-switch">Don't have an account? <a href="{{ url_for('auth.register') }}">Register</a></p>
+  </div>
+
+  <div class="auth-visual">
+    <div class="visual-orb orb1"></div>
+    <div class="visual-orb orb2"></div>
+    <div class="visual-text">
+      <h2>Grow your career with purpose</h2>
+      <p>Set goals · Find mentors · Explore paths</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

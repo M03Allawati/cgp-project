@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Messages{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>📬 <span class="accent">Messages</span></h1>
+    <p class="subtext">Your conversations</p>
+  </div>
+</div>
+
+{% if partners %}
+<div class="inbox-list">
+  {% for partner in partners %}
+  <a href="{{ url_for('messages.conversation', user_id=partner.id) }}" class="inbox-row">
+    <div class="inbox-avatar">{{ partner.name[0] }}</div>
+    <div class="inbox-info">
+      <p class="inbox-name">{{ partner.name }}</p>
+      <p class="inbox-role role-{{ partner.role }}">{{ partner.role }}</p>
+    </div>
+    <span class="inbox-arrow">→</span>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+  <div class="empty-state">
+    <p>💬 No conversations yet. <a href="{{ url_for('mentors.index') }}">Message a mentor →</a></p>
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}My Goals{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>My <span class="accent">Goals</span></h1>
+    <p class="subtext">Track and manage your career goals</p>
+  </div>
+  <button class="btn-primary" onclick="toggleModal('createModal')">+ New Goal</button>
+</div>
+
+{% if goals %}
+<div class="goals-grid">
+  {% for goal in goals %}
+  <div class="goal-card">
+    <div class="goal-card-header">
+      <h3>{{ goal.title }}</h3>
+      <span class="progress-badge">{{ goal.progress }}%</span>
+    </div>
+    <p class="goal-card-desc">{{ goal.description or 'No description.' }}</p>
+    {% if goal.linked_career %}
+      <span class="career-tag">🔗 {{ goal.linked_career.name }}</span>
+    {% endif %}
+    <div class="progress-bar-wrap" style="margin: 12px 0">
+      <div class="progress-bar" style="width: {{ goal.progress }}%"></div>
+    </div>
+    <div class="goal-card-actions">
+      <button class="btn-secondary sm" onclick="openEdit({{ goal.id }}, '{{ goal.title|e }}', '{{ goal.description|e }}', {{ goal.progress }})">Edit</button>
+      <form method="POST" action="{{ url_for('goals.delete', goal_id=goal.id) }}" onsubmit="return confirm('Delete this goal?')">
+        <button type="submit" class="btn-danger sm">Delete</button>
+      </form>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+  <div class="empty-state">
+    <p>🎯 No goals yet. Create your first one!</p>
+  </div>
+{% endif %}
+
+<!-- Create Modal -->
+<div class="modal-overlay" id="createModal" onclick="closeModalOutside(event,'createModal')">
+  <div class="modal">
+    <h2>Create New Goal</h2>
+    <form method="POST" action="{{ url_for('goals.create') }}">
+      <div class="field">
+        <label>Title</label>
+        <input type="text" name="title" placeholder="e.g. Learn Python" required>
+      </div>
+      <div class="field">
+        <label>Description</label>
+        <textarea name="description" rows="3" placeholder="What do you want to achieve?"></textarea>
+      </div>
+      <div class="field">
+        <label>Link to Career (optional)</label>
+        <select name="career_id">
+          <option value="">— None —</option>
+          {% for c in careers %}
+          <option value="{{ c.id }}">{{ c.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" onclick="toggleModal('createModal')">Cancel</button>
+        <button type="submit" class="btn-primary">Create</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Edit Modal -->
+<div class="modal-overlay" id="editModal" onclick="closeModalOutside(event,'editModal')">
+  <div class="modal">
+    <h2>Edit Goal</h2>
+    <form method="POST" id="editForm">
+      <div class="field">
+        <label>Title</label>
+        <input type="text" name="title" id="editTitle" required>
+      </div>
+      <div class="field">
+        <label>Description</label>
+        <textarea name="description" id="editDesc" rows="3"></textarea>
+      </div>
+      <div class="field">
+        <label>Progress: <span id="progressLabel">0</span>%</label>
+        <input type="range" name="progress" id="editProgress" min="0" max="100"
+               oninput="document.getElementById('progressLabel').textContent=this.value">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" onclick="toggleModal('editModal')">Cancel</button>
+        <button type="submit" class="btn-primary">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+function openEdit(id, title, desc, progress) {
+  document.getElementById('editTitle').value    = title;
+  document.getElementById('editDesc').value     = desc;
+  document.getElementById('editProgress').value = progress;
+  document.getElementById('progressLabel').textContent = progress;
+  document.getElementById('editForm').action = '/goals/' + id + '/update';
+  toggleModal('editModal');
+}
+</script>
+{% endblock %}

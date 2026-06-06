@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Manage Mentors{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>👨‍🏫 <span class="accent">Manage Mentors</span></h1>
+    <p class="subtext">{{ mentors|length }} mentors in the system</p>
+  </div>
+  <a href="{{ url_for('admin.index') }}" class="btn-secondary">← Admin</a>
+</div>
+
+<div class="section-card">
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr><th>#</th><th>Name</th><th>Expertise</th><th>Status</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        {% for mentor in mentors %}
+        <tr class="{% if not mentor.user.is_active %}row-inactive{% endif %}">
+          <td>{{ mentor.id }}</td>
+          <td>
+            <div style="display:flex;align-items:center;gap:.6rem;">
+              <div class="mentor-avatar" style="width:36px;height:36px;font-size:.9rem;">{{ mentor.user.name[0] }}</div>
+              <div>
+                <p style="font-weight:600;">{{ mentor.user.name }}</p>
+                <p class="muted" style="font-size:.78rem;">{{ mentor.user.email }}</p>
+              </div>
+            </div>
+          </td>
+          <td><span class="expertise-tag">{{ mentor.expertise }}</span></td>
+          <td>
+            {% if mentor.user.is_active %}
+              <span class="badge badge-confirmed">Active</span>
+            {% else %}
+              <span class="badge badge-cancelled">Inactive</span>
+            {% endif %}
+          </td>
+          <td>
+            <div style="display:flex;gap:.4rem;">
+              <a href="{{ url_for('admin.edit_mentor', mentor_id=mentor.id) }}" class="btn-secondary sm">Edit</a>
+              <form method="POST" action="{{ url_for('admin.delete_mentor', mentor_id=mentor.id) }}" onsubmit="return confirm('Delete mentor {{ mentor.user.name }}?')">
+                <button type="submit" class="btn-danger sm">Delete</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
